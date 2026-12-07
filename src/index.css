@@ -1,0 +1,179 @@
+:root {
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --text: #20232a;
+  --muted: #6b7280;
+  --accent: #c2410c;
+  --border: #e5e0d8;
+}
+
+[data-theme="dark"] {
+  --bg: #17181c;
+  --card: #23252b;
+  --text: #f3f4f6;
+  --muted: #a1a1aa;
+  --accent: #fb923c;
+  --border: #34363d;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header og leiðarkerfi */
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.3rem 0;
+}
+
+/* NavLink fær klasann "active" sjálfkrafa */
+nav a.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+main {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Leit */
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.6rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+/* Listi af uppskriftum */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 0.5rem 1rem 0.25rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0 1rem 1rem;
+  color: var(--muted);
+}
+
+/* Nánar um eina uppskrift */
+.detail {
+  display: grid;
+  gap: 2rem;
+}
+
+.detail img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.meta {
+  color: var(--muted);
+}
+
+.status {
+  color: var(--muted);
+}
+
+.error {
+  color: #dc2626;
+}
+
+button {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .detail {
+    grid-template-columns: 1fr 1fr;
+  }
+}
